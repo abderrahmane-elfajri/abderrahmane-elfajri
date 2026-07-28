@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <section className="page-header container"><p className="eyebrow">404 / Not found</p><h1>This page isn’t part of the system.</h1><p>The address may have changed or the project may no longer be published.</p><div className="button-row"><Link className="button" href="/">Return home</Link><Link className="button button-ghost" href="/work">Browse work</Link></div></section>; }

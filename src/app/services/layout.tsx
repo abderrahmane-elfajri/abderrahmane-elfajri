@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Services & Pricing | Abderrahmane El Fajri",
-  description: "Professional web development services including web applications, e-commerce solutions, and custom development.",
+  title: "Services & Expertise",
+  description: "Web development, social media, Meta Ads and Canva design services.",
 }
 
 export default function ServicesLayout({

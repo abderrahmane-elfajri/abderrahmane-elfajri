@@ -1,81 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import { Manrope, Instrument_Serif } from "next/font/google";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-serif", weight: "400", display: "swap" });
+const url = "https://abderrahmane-elfajri.vercel.app";
 export const metadata: Metadata = {
-  title: "Abderrahmane El Fajri | Full-Stack Developer",
-  description: "Full-Stack Developer building scalable, high-performance web applications. Specialized in React, Next.js, PHP, Laravel, and modern web technologies. Based in Casablanca, Morocco.",
-  keywords: [
-    "Full-Stack Developer",
-    "Web Developer",
-    "React Developer",
-    "Next.js",
-    "PHP Developer",
-    "Laravel",
-    "MongoDB",
-    "MySQL",
-    "Freelance Developer Morocco",
-    "Casablanca Developer",
-  ],
-  authors: [{ name: "Abderrahmane El Fajri" }],
-  creator: "Abderrahmane El Fajri",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://yourDomain.com",
-    title: "Abderrahmane El Fajri | Full-Stack Developer",
-    description: "Full-Stack Developer building scalable, high-performance web applications.",
-    siteName: "Abderrahmane El Fajri Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Abderrahmane El Fajri | Full-Stack Developer",
-    description: "Full-Stack Developer building scalable, high-performance web applications.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  metadataBase: new URL(url), title: { default: "Abderrahmane El Fajri — Full-Stack Developer & Digital Growth Specialist", template: "%s | Abderrahmane El Fajri" },
+  description: "Casablanca-based full-stack developer and digital growth specialist building business websites, web applications, landing pages and connected marketing systems.",
+  alternates: { canonical: "/" }, openGraph: { type: "website", url, title: "Abderrahmane El Fajri — Build & Grow", description: "Full-stack web development, social media strategy, Meta Ads and Canva content design in Casablanca.", siteName: "Abderrahmane El Fajri", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: "Abderrahmane El Fajri — Build & Grow", description: "Full-stack developer and digital growth specialist in Casablanca.", images: ["/opengraph-image"] },
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
-        suppressHydrationWarning
-      >
-        <Navigation />
-        <main className="min-h-screen">
-          {children}
-        </main>
-        <Footer />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const person = { "@context": "https://schema.org", "@type": "Person", name: "Abderrahmane El Fajri", url, jobTitle: "Full-Stack Web Developer & Digital Growth Specialist", address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" }, sameAs: ["https://github.com/abderrahmane-elfajri", "https://www.linkedin.com/in/abderrahmane-el-fajri/"] };
+  return <html lang="en" className={`${manrope.variable} ${serif.variable}`}><body><a className="skip-link" href="#main-content">Skip to content</a><Navigation/><main id="main-content">{children}</main><Footer/><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}/></body></html>;
 }

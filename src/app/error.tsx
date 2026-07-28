@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) { return <section className="page-header container"><p className="eyebrow">Something went wrong</p><h1>The page could not be completed.</h1><p>Please retry. If the problem continues, use the contact page to let me know.</p><button className="button" onClick={reset}>Try again</button></section>; }

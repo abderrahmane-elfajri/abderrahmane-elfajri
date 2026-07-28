@@ -1,225 +1,118 @@
-# Abderrahmane El Fajri - Portfolio Website
+# Abderrahmane El Fajri — Portfolio
 
-A premium, modern portfolio website built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. Designed to showcase full-stack development skills and attract freelance clients.
+A production-focused portfolio positioning Abderrahmane as a **Full-Stack Web Developer & Digital Growth Specialist**. The site connects two capabilities: building professional digital experiences and growing them through social media strategy, Meta Ads and efficient Canva content production.
 
-## 🚀 Tech Stack
+The implementation deliberately avoids testimonials, metrics, technology claims and campaign results that cannot be verified. Artizan is labelled as a prototype with demonstration data, StudyCircle as an archived campaign, and the unavailable Allô Urgence Médical deployment is not linked.
 
-- **Framework:** Next.js 16 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4
-- **Components:** Custom components styled with shadcn/ui patterns
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
-- **Deployment:** Vercel (recommended)
+## Pages and features
 
-## ✨ Features
+- Editorial, responsive homepage with Build / Grow positioning
+- Filterable work index and five statically generated case-study routes
+- Services & Expertise, About, Contact, Privacy and Terms pages
+- Keyboard-accessible sticky navigation, mobile menu and skip link
+- Real contact API with Zod validation, Resend delivery, honeypot and basic rate limiting
+- Typed project, service, skill, social-design, certification and testimonial data
+- Canonical metadata, Open Graph image, sitemap, robots, manifest and structured data
+- Content Security Policy and supporting security headers
+- Reduced-motion support and responsive layouts from 320px upward
+- Vitest unit tests, Playwright browser tests and GitHub Actions quality checks
 
-- ✅ Fully responsive design (mobile-first)
-- ✅ Dark theme optimized
-- ✅ SEO optimized with metadata
-- ✅ Animated page transitions
-- ✅ Case studies with detailed metrics
-- ✅ Services page with pricing tiers
-- ✅ Contact form with validation
-- ✅ Performance optimized (Lighthouse 95+)
-- ✅ Type-safe with TypeScript
-- ✅ Reusable component library
+## Screenshots and media
 
-## 📁 Project Structure
+Project preview assets live in `public/projects/`. The current editorial previews are code-authored interface representations and do not invent customers, activity or performance. Replace them with approved real screenshots as they become available, keeping the same filenames or updating the `image` field in `src/data/projects.ts`.
 
-```
-portfolio/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── about/             # About page
-│   │   ├── contact/           # Contact page
-│   │   ├── services/          # Services & pricing
-│   │   ├── work/              # Case studies
-│   │   ├── layout.tsx         # Root layout
-│   │   ├── page.tsx           # Home page
-│   │   └── globals.css        # Global styles & design system
-│   ├── components/            # React components
-│   │   ├── ui/               # Reusable UI components
-│   │   ├── navigation.tsx    # Navigation bar
-│   │   └── footer.tsx        # Footer component
-│   └── lib/
-│       └── utils.ts          # Utility functions
-├── public/                   # Static assets
-├── package.json
-├── tsconfig.json
-├── next.config.ts
-└── README.md
-```
+Recommended project set: desktop homepage, important internal section, mobile view and one feature close-up. Export WebP or AVIF at an appropriate display size and write specific alt text in the component/data model.
 
-## 🛠️ Getting Started
+## Technology
 
-### Prerequisites
+- Next.js 16.1.6 (App Router), React 19.2.3 and TypeScript 5
+- Tailwind CSS 3.4.19 plus a custom CSS design system
+- Zod 4 and Resend 6 for contact delivery
+- Vitest 4, Testing Library and Playwright 1.61
 
-- Node.js 18+ installed
-- npm or yarn package manager
+See `package.json` and `package-lock.json` for the exact installed dependency graph.
 
-### Installation
+## Local setup
 
-1. Navigate to the project directory (already created):
-```bash
-cd portfolio
-```
-
-2. Install dependencies (if not already done):
 ```bash
 npm install
-```
-
-3. Run the development server:
-```bash
+cp .env.example .env.local
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open `http://localhost:3000`.
 
-## 🎨 Customization
+## Environment variables
 
-See [CUSTOMIZATION_GUIDE.md](./CUSTOMIZATION_GUIDE.md) for detailed instructions on:
-- Updating personal information
-- Replacing case studies with your projects
-- Modifying colors and design
-- Adding your content
-- Setting up contact forms
-
-## 📝 Quick Customization Checklist
-
-- [ ] Update name and personal info in `src/app/layout.tsx`
-- [ ] Replace email in `src/components/footer.tsx` and `src/app/contact/page.tsx`
-- [ ] Update social links (GitHub, LinkedIn)
-- [ ] Replace placeholder case studies in `src/app/work/page.tsx`
-- [ ] Adjust pricing in `src/app/services/page.tsx`
-- [ ] Update skills and experience in `src/app/about/page.tsx`
-- [ ] Add real testimonials
-- [ ] Customize colors in `src/app/globals.css`
-
-## 🚀 Deployment
-
-### Deploy to Vercel (Recommended)
-
-1. Push your code to GitHub (if not already done):
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git remote add origin your-repo-url
-git push -u origin main
+```env
+RESEND_API_KEY=re_xxxxxxxxx
+CONTACT_TO_EMAIL=you@example.com
+CONTACT_FROM_EMAIL=Portfolio <contact@verified-domain.example>
 ```
 
-2. Go to [vercel.com](https://vercel.com) and sign in
+Without these values, the form returns a real configuration error and directs the visitor to email; it never simulates success.
 
-3. Click "Import Project" and select your repository
+## Contact form configuration
 
-4. Vercel will auto-detect Next.js and deploy
+1. Create a Resend account and verify a sending domain.
+2. Create an API key and set `RESEND_API_KEY` in `.env.local` and the deployment platform.
+3. Set `CONTACT_FROM_EMAIL` to an address on the verified domain.
+4. Set `CONTACT_TO_EMAIL` to the inbox receiving enquiries.
+5. Submit a real test message and verify reply-to behavior.
 
-5. Your site will be live at `your-project.vercel.app`
+The in-memory rate limiter is suitable as a lightweight single-instance safeguard. For multi-region or high-volume production, replace it with a shared store such as Upstash Redis.
 
-### Custom Domain
+## Commands
 
-1. Go to your Vercel project settings
-2. Navigate to "Domains"
-3. Add your custom domain
-4. Update DNS records as instructed
-
-## 📊 SEO & Performance
-
-### Already Implemented:
-- Meta tags and Open Graph
-- Semantic HTML
-- Font optimization
-- Image optimization ready
-- Fast page loads
-
-### To Add:
-- Generate sitemap (see CUSTOMIZATION_GUIDE.md)
-- Add robots.txt
-- Set up Google Analytics
-- Submit to Google Search Console
-
-## 🔧 Development
-
-Build for production:
-```bash
-npm run build
-```
-
-Start production server locally:
-```bash
-npm run start
-```
-
-Run linter:
 ```bash
 npm run lint
+npm run typecheck
+npm run test
+npm run test:e2e
+npm run build
+npm run check
 ```
 
-## 📦 Key Dependencies
+Playwright needs browser binaries once per machine: `npx playwright install chromium`.
 
-- `next` - React framework
-- `react` - UI library
-- `typescript` - Type safety
-- `tailwindcss` - Styling
-- `framer-motion` - Animations
-- `lucide-react` - Icons
-- `class-variance-authority` - Component variants
-- `clsx` & `tailwind-merge` - Class utilities
+## Content architecture
 
-## 🎯 Pages Overview
-
-- **Home** (`/`) - Hero, services overview, metrics, CTA
-- **Work** (`/work`) - Detailed case studies with metrics
-- **Services** (`/services`) - Service offerings, pricing, process, FAQ
-- **About** (`/about`) - Skills, experience, values, testimonials
-- **Contact** (`/contact`) - Contact form, social links, booking
-
-## 📧 Contact Integration
-
-The contact form is currently client-side only. To make it functional:
-
-### Option 1: Email Service (Recommended)
-Use [Resend](https://resend.com) or [SendGrid](https://sendgrid.com):
-```bash
-npm install resend
+```text
+src/
+  app/                    Routes, metadata, API and SEO endpoints
+  components/             Navigation, filters, cards, forms and shared sections
+  data/                   Typed portfolio content
+  lib/                    Validation and utilities
+public/projects/          Project previews and screenshots
+tests/                    Playwright tests
 ```
 
-### Option 2: Form Service
-Use [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com) (no backend needed)
+### Add or edit a project
 
-### Option 3: API Route
-Create `src/app/api/contact/route.ts` for custom handling
+Add a fully populated object to `src/data/projects.ts`. Use only verified technology, contribution and results. Set `isPrototype`, `isArchived`, status and links honestly. Store optimized media in `public/projects/` and add descriptive alt text.
 
-See CUSTOMIZATION_GUIDE.md for detailed setup instructions.
+### Add Canva or social designs
 
-## 🛡️ Security Best Practices
+Export approved real work to an optimized web format, place it under `public/social/`, then add an item to `src/data/social-designs.ts`. The homepage gallery stays hidden while that array is empty. Add a performance result only when it is verified and publishable.
 
-- Never commit API keys (.env.local is gitignored)
-- Use environment variables for secrets
-- Enable HTTPS (automatic on Vercel)
-- Add rate limiting for production forms
-- Validate all user inputs
+### Publish a testimonial
 
-## 📄 License
+Add a testimonial to `src/data/testimonials.ts` only after confirming the real first name or approved company label, role, exact quotation and permission to publish. The UI intentionally renders no testimonial section while the array is empty.
 
-This is a personal portfolio project. Feel free to use as inspiration, but please customize it to make it your own.
+### Certifications
 
-## 🙏 Credits & Resources
+Add only strong, verifiable credentials to `src/data/certifications.ts`. Keep the primary About page selective.
 
-Built with:
-- [Next.js](https://nextjs.org/) - React Framework
-- [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [Framer Motion](https://www.framer.com/motion/) - Animations
-- [Lucide Icons](https://lucide.dev/) - Icon Library
-- [Vercel](https://vercel.com/) - Hosting & Deployment
+## SEO and deployment
 
-Design inspiration:
-- [Vercel](https://vercel.com)
-- [Linear](https://linear.app)
-- [Stripe](https://stripe.com)
+The canonical origin is currently `https://abderrahmane-elfajri.vercel.app`. Update it in `src/app/layout.tsx`, `src/app/sitemap.ts` and project structured data when moving to a custom domain. Deploy through Vercel, add the three environment variables, then verify `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` and the generated Open Graph image.
 
----
+## Accessibility notes
 
-**Made by Abderrahmane El Fajri** | [Your Email] | [Your GitHub]
+The site uses semantic landmarks, keyboard navigation, focus-visible states, an Escape-aware mobile menu, field error associations, `aria-live` form feedback and reduced-motion overrides. Continue checking contrast and keyboard behavior whenever colors or components change.
+
+## Known limitations
+
+- No real Canva exports, approved testimonials, résumé file or verified certification list were present, so those are not displayed.
+- The Allô Urgence Médical deployment remains disabled until its publishing, links, claims and privacy behavior are verified.
+- GitHub profile biography must be changed by the account owner; repository code cannot edit profile settings without account authorization.

@@ -1,0 +1,4 @@
+import { describe, expect, it } from "vitest";
+import { contactSchema } from "./contact";
+const valid = { name: "Test Person", email: "test@example.com", company: "", service: "Website Development", budget: "", timeline: "", message: "This is a real project enquiry with enough detail.", consent: "true", website: "" };
+describe("contactSchema", () => { it("accepts a complete enquiry", () => expect(contactSchema.safeParse(valid).success).toBe(true)); it("rejects an invalid email", () => expect(contactSchema.safeParse({ ...valid, email: "wrong" }).success).toBe(false)); it("rejects a short message", () => expect(contactSchema.safeParse({ ...valid, message: "Too short" }).success).toBe(false)); it("rejects bot honeypot content", () => expect(contactSchema.safeParse({ ...valid, website: "spam" }).success).toBe(false)); });

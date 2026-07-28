@@ -1,0 +1,2 @@
+import Link from "next/link";
+export function CTASection() { return <section className="cta-section"><div className="container"><p className="eyebrow">Let’s make the next move count</p><h2>Have a project that needs both a strong product and a growth strategy?</h2><div className="button-row"><Link className="button button-light" href="/contact">Start a project</Link><a className="button button-ghost-light" href="mailto:abderrahmane.elfajri@gmail.com">Contact me</a></div></div></section>; }

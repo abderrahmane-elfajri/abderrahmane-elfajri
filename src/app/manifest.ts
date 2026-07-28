@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function manifest(): MetadataRoute.Manifest { return { name: "Abderrahmane El Fajri — Portfolio", short_name: "AE Portfolio", description: "Full-Stack Developer & Digital Growth Specialist", start_url: "/", display: "standalone", background_color: "#101310", theme_color: "#101310", icons: [{ src: "/favicon.ico", sizes: "any", type: "image/x-icon" }] }; }
