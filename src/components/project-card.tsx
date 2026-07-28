@@ -5,11 +5,11 @@ import type { Project } from "@/data/projects";
 
 export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   return <article className={`project-card ${featured ? "featured" : ""}`}>
-    <Link href={`/work/${project.slug}`} className="project-image"><Image src={project.image} alt={`${project.shortTitle} interface preview`} width={1440} height={900} sizes={featured ? "(max-width: 800px) 100vw, 70vw" : "(max-width: 800px) 100vw, 45vw"}/></Link>
+    <Link href={`/work/${project.slug}`} className="project-image"><span className="project-image-label">View project</span><Image src={project.image} alt={`${project.shortTitle} interface preview`} width={1440} height={900} sizes={featured ? "(max-width: 800px) 100vw, 70vw" : "(max-width: 800px) 100vw, 45vw"}/></Link>
     <div className="project-content">
       <div className="project-meta">
         <span>{project.category}</span>
-        <span>{project.status}</span>
+        <span className="project-status">{project.status}</span>
         </div>
         <h3><Link href={`/work/${project.slug}`}>{project.shortTitle}</Link></h3>
           <p>{project.description}</p>
